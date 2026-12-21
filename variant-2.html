@@ -98,10 +98,15 @@ footer .wrap{max-width:688px}
 .foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .foot-brand .logo{background:rgba(255,255,255,.08);width:40px;height:40px;border-radius:12px}
 .foot-brand b{color:#fff;font-size:17px;font-weight:600}
-.wa{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:50px;border-radius:14px;background:#25D366;color:#08351a;font-weight:700;font-size:15px;text-decoration:none;margin:6px 0 14px}
-.wa svg{width:20px;height:20px;fill:#08351a}
-.demo-note{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.72);border:1px dashed rgba(255,255,255,.25);border-radius:14px;padding:11px 13px}
-.demo-note b{color:var(--gold);font-weight:600}
+.wa-box{display:flex;align-items:center;gap:11px;padding:13px 15px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);margin:4px 0 14px}
+.wa-box svg{width:22px;height:22px;fill:#25D366;flex:0 0 auto}
+.wa-box b{display:block;color:#fff;font-size:14.5px;font-weight:600;line-height:1.3}
+.wa-box span{display:block;font-size:12px;color:rgba(255,255,255,.6);margin-top:2px}
+.demo-note{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;line-height:1.65;color:#fff;background:rgba(200,162,74,.16);border:1px solid rgba(200,162,74,.55);border-radius:14px;padding:14px 15px}
+.demo-note b{color:var(--gold);display:block;font-weight:700;font-size:14.5px;margin-bottom:2px;letter-spacing:.2px}
+.dn-ic{width:23px;height:23px;border-radius:50%;background:var(--gold);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:14px;flex:0 0 auto;line-height:1}
+.demo-fill{border:1px dashed var(--gold);color:var(--brand);background:var(--gold-soft);margin:0 0 14px}
+.privacy{font-size:11.5px;color:var(--ink2);text-align:center;margin:10px 0 2px;line-height:1.6}
 .foot-meta{margin-top:14px;font-size:12px;color:rgba(255,255,255,.55);display:flex;flex-wrap:wrap;gap:6px 14px}
 
 /* ---------- floating cart bar ---------- */
@@ -216,17 +221,17 @@ footer .wrap{max-width:688px}
       </span>
       <b>ذوق</b>
     </div>
-    <a class="wa" href="https://wa.me/201000000000" target="_blank" rel="noopener">
+    <div class="wa-box">
       <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5.1 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-1.6-.5-3.6-2-4.9-4.2-.5-.9-.7-1.7-.6-2.3.1-.5.5-1.1.9-1.3.2-.1.5-.1.7 0l.9 1.9c.1.2 0 .4-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.9 1.4 1.7 2.4 2.2.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.8.9c.2.1.3.3.3.5 0 .2 0 .7-.2 1.2Z"/></svg>
-      اطلب على واتساب
-    </a>
+      <div><b>واتساب المطعم</b><span>يُضاف عند التسليم</span></div>
+    </div>
     <div class="demo-note">
-      <span aria-hidden="true">ⓘ</span>
-      <div><b>الموقع نموذج توضيحي</b> — الأسعار والأرقام هنا للعرض بس، ومفيش طلبات حقيقية بتتنفذ.</div>
+      <span class="dn-ic" aria-hidden="true">!</span>
+      <div><b>الموقع نموذج توضيحي</b>الأسعار والأرقام هنا للعرض بس، ومفيش طلبات حقيقية بتتنفذ.</div>
     </div>
     <div class="foot-meta">
       <span>مفتوح يوميًا ١٢ ظهرًا – ٢ بعد منتصف الليل</span>
-      <span>واتساب: 0100 000 0000</span>
+      <span>الدفع كاش عند الاستلام</span>
     </div>
   </div>
 </footer>
@@ -278,8 +283,10 @@ footer .wrap{max-width:688px}
         <label for="iNotes">ملاحظات</label>
         <textarea id="iNotes" name="notes" placeholder="أي طلب خاص؟ (اختياري)"></textarea>
       </div>
+      <button class="ghost demo-fill" type="button" id="fillDemo">املأ بيانات تجريبية</button>
       <div class="sum"><span>إجمالي الطلب</span><b><span id="formTotal">0</span> ج.م</b></div>
       <button class="cta" type="submit">تأكيد الطلب</button>
+      <p class="privacy">البيانات اللي بتكتبها مش بتتحفظ في أي مكان — النموذج للعرض بس.</p>
       <button class="ghost" type="button" data-close="formSheet">رجوع للسلة</button>
     </form>
   </div>
@@ -458,6 +465,13 @@ document.getElementById('q').addEventListener('input', e => {
 
 /* ---------- order ---------- */
 const form = document.getElementById('orderForm');
+document.getElementById('fillDemo').addEventListener('click', () => {
+  document.getElementById('iName').value = 'عميل تجريبي';
+  document.getElementById('iPhone').value = '01000000000';
+  document.getElementById('iAddr').value = '١٢ شارع النموذج، الدور ٢، شقة ٥';
+  document.getElementById('iNotes').value = 'طلب تجريبي للعرض';
+  ['fName','fPhone','fAddr'].forEach(id => setBad(id, false));
+});
 function setBad(id, bad){ document.getElementById(id).classList.toggle('bad', bad); }
 ['iName','iPhone','iAddr'].forEach(id =>
   document.getElementById(id).addEventListener('input', () => setBad('f' + id.slice(1), false)));
@@ -481,8 +495,10 @@ form.addEventListener('submit', e => {
 
   const seq = (LS.get('zawq_seq', 1041) || 1041) + 1;
   LS.set('zawq_seq', seq);
+  // Only the order number, its lines and the total are kept - never the
+  // customer's name, phone, address or notes.
   const order = {
-    number: seq, name, phone, address: addr, notes,
+    number: seq,
     items: cartList().map(p => ({name: p.name, qty: p.qty, price: p.price})),
     total: total(), at: new Date().toISOString()
   };
