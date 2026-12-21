@@ -330,7 +330,9 @@ CATS.forEach(c => {
     cat = c[0];
     [...chips.children].forEach(x => x.classList.toggle('on', x.dataset.cat === cat));
     render();
-    document.getElementById('secTitle').scrollIntoView({behavior:'smooth', block:'start'});
+    const hdrH = document.querySelector('.hdr').offsetHeight || 0;
+    const y = document.getElementById('secTitle').getBoundingClientRect().top + window.scrollY - hdrH - 10;
+    window.scrollTo({top: Math.max(y, 0), behavior: 'smooth'});
   });
   chips.appendChild(b);
 });
