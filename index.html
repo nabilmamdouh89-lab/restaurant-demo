@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12202F">
+<title>ذوق — وافل وكريب وبيتزا</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312202F'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23C8A24A' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23C8A24A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF8F3;
+  --card:#ffffff;
+  --ink:#12202F;
+  --ink2:#66707B;
+  --line:#EDE6DA;
+  --brand:#12202F;
+  --brand2:#1D3348;
+  --gold:#C8A24A;
+  --gold-soft:#F4E9D2;
+  --gold-ink:#12202F;
+  --shadow:0 10px 30px rgba(18,32,47,.08);
+  --shadow-sm:0 4px 14px rgba(18,32,47,.06);
+  --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  background:var(--bg);color:var(--ink);
+  font-size:16px;line-height:1.6;
+  padding-bottom:110px;
+}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea{font-family:inherit;font-size:16px;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,white);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 10px;max-width:720px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--brand);display:grid;place-items:center;flex:0 0 auto;box-shadow:var(--shadow-sm)}
+.logo svg{width:26px;height:26px}
+.brand b{display:block;font-size:21px;font-weight:700;letter-spacing:.5px;line-height:1.15;color:var(--brand)}
+.brand small{display:block;font-size:11.5px;color:var(--ink2);letter-spacing:1.6px;font-weight:500;margin-top:1px}
+.hdr-cart{position:relative;width:44px;height:44px;border-radius:14px;background:var(--brand);display:grid;place-items:center;flex:0 0 auto}
+.hdr-cart svg{width:21px;height:21px;stroke:var(--gold);fill:none;stroke-width:1.7}
+.hdr-cart span{position:absolute;top:-5px;left:-5px;min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:var(--brand);font-size:11.5px;font-weight:700;display:none;place-items:center;padding:0 5px}
+.hdr-cart span.on{display:grid}
+
+.search{position:relative;margin:0 16px 10px;max-width:688px}
+@media(min-width:721px){.search{margin-inline:auto}}
+.search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--ink2);fill:none;stroke-width:1.8}
+.search input{width:100%;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 44px 0 14px;outline:none;box-shadow:var(--shadow-sm)}
+.search input::placeholder{color:#98a3ae}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;scrollbar-width:none;max-width:720px;margin:0 auto}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;height:38px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--ink2);transition:.18s}
+.chip.on{background:var(--brand);border-color:var(--brand);color:var(--gold)}
+
+/* ---------- hero ---------- */
+.hero{margin:16px auto 0;max-width:688px;border-radius:var(--r);padding:22px 20px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;inset-inline-start:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(200,162,74,.35)}
+.hero h1{margin:0 0 6px;font-size:23px;line-height:1.35;font-weight:700}
+.hero p{margin:0;font-size:13.5px;color:rgba(255,255,255,.78)}
+.hero .tag{display:inline-block;margin-bottom:12px;font-size:11.5px;letter-spacing:1.4px;font-weight:600;color:var(--gold);border:1px solid rgba(200,162,74,.45);border-radius:999px;padding:4px 11px}
+
+/* ---------- menu ---------- */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 12px}
+.sec-head h2{margin:0;font-size:18.5px;font-weight:700}
+.sec-head span{font-size:12.5px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;border:1px solid var(--line)}
+.card .ph{position:relative;aspect-ratio:1/1;background:#f2efe9}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:11px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.card h3{margin:0;font-size:14.5px;font-weight:600;line-height:1.35}
+.card .d{margin:0;font-size:11.5px;color:var(--ink2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.card .foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:6px}
+.price{font-size:15px;font-weight:700;color:var(--brand)}
+.price i{font-style:normal;font-size:11px;font-weight:500;color:var(--ink2);margin-inline-start:2px}
+.add{width:34px;height:34px;border-radius:11px;background:var(--brand);color:var(--gold);display:grid;place-items:center;font-size:20px;font-weight:500;line-height:1;transition:.15s;flex:0 0 auto}
+.add:active{transform:scale(.93)}
+.stepper{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--bg)}
+.stepper button{width:30px;height:32px;display:grid;place-items:center;font-size:16px;font-weight:600;color:var(--brand)}
+.stepper b{min-width:22px;text-align:center;font-size:14px;font-weight:700}
+.empty{text-align:center;color:var(--ink2);font-size:14px;padding:36px 0;display:none}
+
+/* ---------- footer ---------- */
+footer{margin:34px 0 0;padding:26px 0 30px;background:var(--brand);color:rgba(255,255,255,.8)}
+footer .wrap{max-width:688px}
+.foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.foot-brand .logo{background:rgba(255,255,255,.08);width:40px;height:40px;border-radius:12px}
+.foot-brand b{color:#fff;font-size:17px;font-weight:600}
+.wa{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:50px;border-radius:14px;background:#25D366;color:#08351a;font-weight:700;font-size:15px;text-decoration:none;margin:6px 0 14px}
+.wa svg{width:20px;height:20px;fill:#08351a}
+.demo-note{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.72);border:1px dashed rgba(255,255,255,.25);border-radius:14px;padding:11px 13px}
+.demo-note b{color:var(--gold);font-weight:600}
+.foot-meta{margin-top:14px;font-size:12px;color:rgba(255,255,255,.55);display:flex;flex-wrap:wrap;gap:6px 14px}
+
+/* ---------- floating cart bar ---------- */
+.cartbar{position:fixed;inset-inline:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(130%);transition:transform .28s cubic-bezier(.2,.8,.3,1)}
+.cartbar.on{transform:none}
+.cartbar button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:688px;margin:0 auto;height:58px;border-radius:17px;background:var(--brand);color:#fff;padding:0 18px;box-shadow:0 12px 28px rgba(18,32,47,.28)}
+.cartbar .cb-r{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.cartbar .cb-r em{font-style:normal;display:grid;place-items:center;min-width:24px;height:24px;border-radius:8px;background:var(--gold);color:var(--brand);font-size:12.5px;font-weight:700}
+.cartbar .cb-l{font-size:15px;font-weight:700;color:var(--gold)}
+.cartbar .cb-l small{color:rgba(255,255,255,.7);font-weight:500;font-size:12px;margin-inline-end:4px}
+
+/* ---------- sheets ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:none}
+.sheet.on{display:block}
+.sheet .bd{position:absolute;inset:0;background:rgba(10,18,28,.5);opacity:0;transition:opacity .2s}
+.sheet.on .bd{opacity:1}
+.sheet .pn{position:absolute;inset-inline:0;bottom:0;background:var(--card);border-radius:24px 24px 0 0;max-height:92vh;overflow:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.3,1);padding:8px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet.on .pn{transform:none}
+@media(min-width:721px){.sheet .pn{max-width:520px;margin:0 auto;inset-inline:0;border-radius:24px 24px 0 0}}
+.grab{width:44px;height:4px;border-radius:3px;background:var(--line);margin:6px auto 12px}
+.sh-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sh-head h2{margin:0;font-size:18px;font-weight:700}
+.x{width:34px;height:34px;border-radius:11px;background:var(--bg);display:grid;place-items:center;font-size:19px;color:var(--ink2);line-height:1}
+.ci{display:flex;gap:11px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ci img{width:58px;height:58px;border-radius:14px;object-fit:cover;flex:0 0 auto}
+.ci .n{flex:1;min-width:0}
+.ci .n b{display:block;font-size:14px;font-weight:600;line-height:1.4}
+.ci .n span{font-size:12.5px;color:var(--ink2)}
+.ci .rm{font-size:12px;color:#b4453c;background:none;padding:4px}
+.tot{display:flex;align-items:center;justify-content:space-between;margin:16px 0 6px;font-size:15px}
+.tot b{font-size:19px;font-weight:700;color:var(--brand)}
+.tot small{color:var(--ink2);font-size:12px;display:block;font-weight:400}
+.cta{width:100%;height:54px;border-radius:15px;background:var(--brand);color:var(--gold);font-size:16px;font-weight:700;margin-top:10px}
+.cta:disabled{opacity:.45}
+.ghost{width:100%;height:46px;border-radius:13px;background:var(--bg);color:var(--ink2);font-weight:600;font-size:14px;margin-top:8px}
+.cart-empty{text-align:center;padding:28px 0 18px;color:var(--ink2);font-size:14px}
+.cart-empty svg{width:52px;height:52px;stroke:var(--line);fill:none;stroke-width:1.4;margin:0 auto 10px}
+
+/* ---------- form ---------- */
+.field{margin-bottom:13px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.field label span{color:#b4453c}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:13px;background:var(--bg);padding:13px 14px;outline:none;transition:.15s}
+.field input:focus,.field textarea:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px var(--gold-soft)}
+.field textarea{min-height:74px;resize:vertical}
+.field .hint{font-size:11.5px;color:var(--ink2);margin-top:5px}
+.err{display:none;font-size:12px;color:#b4453c;margin-top:5px}
+.field.bad input,.field.bad textarea{border-color:#d98a84;background:#fdf4f3}
+.field.bad .err{display:block}
+.sum{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--ink2);margin:4px 0 14px;display:flex;justify-content:space-between;align-items:center}
+.sum b{color:var(--brand);font-size:16px}
+
+/* ---------- confirmation ---------- */
+.done{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;overflow:auto}
+.done.on{display:block}
+.done .in{max-width:480px;margin:0 auto;padding:56px 24px 40px;text-align:center}
+.tick{width:82px;height:82px;border-radius:50%;background:var(--gold-soft);display:grid;place-items:center;margin:0 auto 20px}
+.tick svg{width:40px;height:40px;stroke:var(--brand);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.done h2{margin:0 0 8px;font-size:24px;font-weight:700}
+.done p{margin:0 0 22px;color:var(--ink2);font-size:14px;line-height:1.7}
+.onum{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--shadow-sm);margin-bottom:20px}
+.onum small{display:block;font-size:12px;color:var(--ink2);letter-spacing:.5px;margin-bottom:6px}
+.onum b{display:block;font-size:34px;font-weight:700;color:var(--brand);letter-spacing:1.5px;line-height:1.2}
+.onum i{display:block;font-style:normal;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.recap{text-align:start;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:13px;color:var(--ink2)}
+.recap div{display:flex;justify-content:space-between;padding:4px 0}
+.recap div b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none" stroke="#C8A24A" stroke-width="1.5"/><circle cx="12" cy="12" r="3.1" fill="#C8A24A"/><path d="M12 1.4v2.2M12 20.4v2.2M1.4 12h2.2M20.4 12h2.2" stroke="#C8A24A" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </span>
+      <div class="brand-txt"><b>ذوق</b><small>وافل · كريب · بيتزا</small></div>
+    </div>
+    <button class="hdr-cart" id="hdrCart" aria-label="السلة">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16l-1.4 11.2A2 2 0 0 1 16.6 20H7.4a2 2 0 0 1-2-1.8L4 7Z"/><path d="M9 7V5.6a3 3 0 0 1 6 0V7"/></svg>
+      <span id="hdrCount">0</span>
+    </button>
+  </div>
+  <div class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="دوّر على وافل، كريب، بيتزا…" autocomplete="off">
+  </div>
+  <nav class="chips" id="chips" aria-label="الأقسام"></nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="tag">توصيل سريع · الدفع كاش</span>
+    <h1>وافل وكريب وبيتزا<br>على مزاجك</h1>
+    <p>مكونات طازة كل يوم · تجهيز في ١٥ دقيقة</p>
+  </section>
+
+  <div class="sec-head">
+    <h2 id="secTitle">كل المنيو</h2>
+    <span id="secCount"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">مفيش حاجة بالاسم ده… جرّب كلمة تانية.</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none" stroke="#C8A24A" stroke-width="1.5"/><circle cx="12" cy="12" r="3.1" fill="#C8A24A"/></svg>
+      </span>
+      <b>ذوق</b>
+    </div>
+    <a class="wa" href="https://wa.me/201000000000" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5.1 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-1.6-.5-3.6-2-4.9-4.2-.5-.9-.7-1.7-.6-2.3.1-.5.5-1.1.9-1.3.2-.1.5-.1.7 0l.9 1.9c.1.2 0 .4-.1.6l-.5.6c-.1.2-.1.3 0 .5.5.9 1.4 1.7 2.4 2.2.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.8.9c.2.1.3.3.3.5 0 .2 0 .7-.2 1.2Z"/></svg>
+      اطلب على واتساب
+    </a>
+    <div class="demo-note">
+      <span aria-hidden="true">ⓘ</span>
+      <div><b>الموقع نموذج توضيحي</b> — الأسعار والأرقام هنا للعرض بس، ومفيش طلبات حقيقية بتتنفذ.</div>
+    </div>
+    <div class="foot-meta">
+      <span>مفتوح يوميًا ١٢ ظهرًا – ٢ بعد منتصف الليل</span>
+      <span>واتساب: 0100 000 0000</span>
+    </div>
+  </div>
+</footer>
+
+<div class="cartbar" id="cartbar">
+  <button id="openCart" aria-label="عرض السلة">
+    <span class="cb-r"><em id="cbCount">0</em> السلة</span>
+    <span class="cb-l"><small>الإجمالي</small><span id="cbTotal">0</span> ج.م</span>
+  </button>
+</div>
+
+<!-- cart sheet -->
+<div class="sheet" id="cartSheet" role="dialog" aria-modal="true" aria-label="السلة">
+  <div class="bd" data-close="cartSheet"></div>
+  <div class="pn">
+    <div class="grab"></div>
+    <div class="sh-head"><h2>سلة الطلب</h2><button class="x" data-close="cartSheet" aria-label="قفل">×</button></div>
+    <div id="cartItems"></div>
+    <div class="tot"><span>الإجمالي<small>الأسعار شاملة الضريبة</small></span><b><span id="cartTotal">0</span> ج.م</b></div>
+    <button class="cta" id="toForm">إتمام الطلب</button>
+    <button class="ghost" data-close="cartSheet">كمّل اختياراتك</button>
+  </div>
+</div>
+
+<!-- order form sheet -->
+<div class="sheet" id="formSheet" role="dialog" aria-modal="true" aria-label="بيانات الطلب">
+  <div class="bd" data-close="formSheet"></div>
+  <div class="pn">
+    <div class="grab"></div>
+    <div class="sh-head"><h2>بيانات التوصيل</h2><button class="x" data-close="formSheet" aria-label="قفل">×</button></div>
+    <form id="orderForm" novalidate>
+      <div class="field" id="fName">
+        <label for="iName">الاسم <span>*</span></label>
+        <input id="iName" name="name" type="text" placeholder="اسمك الكريم" autocomplete="name">
+        <div class="err">اكتب اسمك عشان نعرف ننادي عليك.</div>
+      </div>
+      <div class="field" id="fPhone">
+        <label for="iPhone">رقم الموبايل <span>*</span></label>
+        <input id="iPhone" name="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx" autocomplete="tel">
+        <div class="hint">لازم 11 رقم ويبدأ بـ 01</div>
+        <div class="err">الرقم لازم يكون ١١ رقم ويبدأ بـ 01.</div>
+      </div>
+      <div class="field" id="fAddr">
+        <label for="iAddr">العنوان <span>*</span></label>
+        <textarea id="iAddr" name="address" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea>
+        <div class="err">اكتب العنوان بالتفصيل عشان الدليفري يوصلك.</div>
+      </div>
+      <div class="field">
+        <label for="iNotes">ملاحظات</label>
+        <textarea id="iNotes" name="notes" placeholder="أي طلب خاص؟ (اختياري)"></textarea>
+      </div>
+      <div class="sum"><span>إجمالي الطلب</span><b><span id="formTotal">0</span> ج.م</b></div>
+      <button class="cta" type="submit">تأكيد الطلب</button>
+      <button class="ghost" type="button" data-close="formSheet">رجوع للسلة</button>
+    </form>
+  </div>
+</div>
+
+<!-- confirmation -->
+<div class="done" id="done" role="dialog" aria-modal="true">
+  <div class="in">
+    <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+    <h2>وصلنا طلبك</h2>
+    <p>هنكلمك على الرقم اللي كتبته عشان نأكد الطلب ونقولك ميعاد التوصيل.</p>
+    <div class="onum">
+      <small>رقم الطلب</small>
+      <b id="onum">#1000</b>
+      <i id="otime"></i>
+      <div class="recap" id="orecap"></div>
+    </div>
+    <button class="cta" id="backMenu">رجوع للمنيو</button>
+  </div>
+</div>
+
+<script>
+const PRODUCTS = [{"slug": "waffle-chocolate", "name": "وافل شوكولاتة", "desc": "وافل بلجيكي سخن بصوص شوكولاتة غامقة", "price": "65", "cat": "waffle"}, {"slug": "waffle-lotus", "name": "وافل لوتس", "desc": "وافل بزبدة البسكوت المكرملة ورشة كراميل", "price": "70", "cat": "waffle"}, {"slug": "waffle-strawberry", "name": "وافل فراولة", "desc": "وافل طازة بالفراولة والكريمة المخفوقة", "price": "75", "cat": "waffle"}, {"slug": "waffle-fruits", "name": "وافل فواكه", "desc": "وافل بفواكه الموسم: كيوي وموز وفراولة وتوت", "price": "80", "cat": "waffle"}, {"slug": "waffle-caramel", "name": "وافل كراميل", "desc": "وافل بصوص الكراميل المملح", "price": "70", "cat": "waffle"}, {"slug": "waffle-cheese", "name": "وافل بالجبنة", "desc": "وافل مالح بجبنة موتزاريلا سايحة وأعشاب", "price": "85", "cat": "waffle"}, {"slug": "waffle-white-berry", "name": "وافل وايت شوكولاتة", "desc": "وافل بشوكولاتة بيضاء وتوت أزرق", "price": "75", "cat": "waffle"}, {"slug": "crepe-strawberry", "name": "كريب فراولة", "desc": "كريب رفيع محشي فراولة وكريمة", "price": "70", "cat": "crepe"}, {"slug": "crepe-nutella", "name": "كريب نوتيلا", "desc": "كريب ملفوف بنوتيلا سخنة", "price": "65", "cat": "crepe"}, {"slug": "crepe-choco-banana", "name": "كريب شوكولاتة وموز", "desc": "كريب بصوص الشوكولاتة وشرايح الموز", "price": "70", "cat": "crepe"}, {"slug": "crepe-cheese", "name": "كريب جبنة", "desc": "كريب مالح بجبنة سايحة وبقدونس", "price": "85", "cat": "crepe"}, {"slug": "crepe-chicken", "name": "كريب فراخ باربكيو", "desc": "كريب محشي فراخ مشوية وصوص باربكيو", "price": "95", "cat": "crepe"}, {"slug": "crepe-lotus", "name": "كريب لوتس", "desc": "كريب بزبدة البسكوت وكراميل", "price": "75", "cat": "crepe"}, {"slug": "crepe-fruits", "name": "كريب فواكه", "desc": "كريب بفواكه طازة وسكر بودرة", "price": "80", "cat": "crepe"}, {"slug": "pizza-margherita", "name": "بيتزا مارجريتا", "desc": "صلصة طماطم وموتزاريلا وريحان طازة", "price": "120", "cat": "pizza"}, {"slug": "pizza-pepperoni", "name": "بيتزا بيبروني", "desc": "بيبروني حار وموتزاريلا على عجينة طرية", "price": "160", "cat": "pizza"}, {"slug": "pizza-sausage", "name": "بيتزا سجق شرقي", "desc": "سجق شرقي متبل وفلفل أخضر", "price": "150", "cat": "pizza"}, {"slug": "pizza-chicken-bbq", "name": "بيتزا فراخ باربكيو", "desc": "فراخ مشوية وصوص باربكيو وموتزاريلا", "price": "165", "cat": "pizza"}, {"slug": "pizza-veggie", "name": "بيتزا خضار", "desc": "فلفل وزيتون وبصل ومشروم", "price": "130", "cat": "pizza"}, {"slug": "pizza-mozzarella", "name": "بيتزا موتزاريلا", "desc": "جبنة موتزاريلا كتير وقشرة مقرمشة", "price": "140", "cat": "pizza"}, {"slug": "pizza-mixed-meat", "name": "بيتزا مشكل لحوم", "desc": "سجق وبيبروني وبسطرمة", "price": "175", "cat": "pizza"}, {"slug": "pizza-ranch-chicken", "name": "بيتزا فراخ رانش", "desc": "فراخ وصوص رانش كريمي", "price": "170", "cat": "pizza"}, {"slug": "drink-choco-shake", "name": "ميلك شيك شوكولاتة", "desc": "ميلك شيك تقيل بكريمة وشوكولاتة", "price": "55", "cat": "drinks"}, {"slug": "drink-strawberry-shake", "name": "ميلك شيك فراولة", "desc": "ميلك شيك فراولة بكريمة", "price": "55", "cat": "drinks"}, {"slug": "drink-orange", "name": "عصير برتقال فريش", "desc": "برتقال معصور في اللحظة", "price": "40", "cat": "drinks"}, {"slug": "drink-lemon-mint", "name": "ليمون بالنعناع", "desc": "ليمون طازة ونعناع وثلج مجروش", "price": "35", "cat": "drinks"}, {"slug": "drink-latte", "name": "لاتيه", "desc": "إسبريسو وحليب مبخر", "price": "45", "cat": "drinks"}, {"slug": "drink-mojito", "name": "موهيتو بلو", "desc": "موهيتو بلو منعش بالنعناع والليمون", "price": "50", "cat": "drinks"}];
+const CATS = [["all", "كل المنيو"], ["waffle", "وافل"], ["crepe", "كريب"], ["pizza", "بيتزا"], ["drinks", "مشروبات"]];
+const money = n => n.toLocaleString('en-US');
+
+let cart = {};          // slug -> qty
+let cat = 'all';
+let term = '';
+
+/* ---------- storage ---------- */
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+cart = LS.get('zawq_cart', {}) || {};
+
+/* ---------- render ---------- */
+const grid = document.getElementById('grid');
+const chips = document.getElementById('chips');
+
+CATS.forEach(c => {
+  const b = document.createElement('button');
+  b.className = 'chip' + (c[0] === 'all' ? ' on' : '');
+  b.dataset.cat = c[0];
+  b.textContent = c[1];
+  b.addEventListener('click', () => {
+    cat = c[0];
+    [...chips.children].forEach(x => x.classList.toggle('on', x.dataset.cat === cat));
+    render();
+    document.getElementById('secTitle').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  chips.appendChild(b);
+});
+
+function visible(){
+  return PRODUCTS.filter(p =>
+    (cat === 'all' || p.cat === cat) &&
+    (term === '' || (p.name + ' ' + p.desc).toLowerCase().includes(term))
+  );
+}
+
+function render(){
+  const list = visible();
+  grid.innerHTML = '';
+  document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+  const catName = (CATS.find(c => c[0] === cat) || CATS[0])[1];
+  document.getElementById('secTitle').textContent = catName;
+  document.getElementById('secCount').textContent = list.length + ' صنف';
+  list.forEach(p => {
+    const q = cart[p.slug] || 0;
+    const el = document.createElement('article');
+    el.className = 'card';
+    el.innerHTML = `
+      <div class="ph"><img src="img/${p.slug}.jpg" alt="${p.name}" loading="lazy" width="760" height="760"></div>
+      <div class="body">
+        <h3>${p.name}</h3>
+        <p class="d">${p.desc}</p>
+        <div class="foot">
+          <span class="price">${money(p.price)}<i>ج.م</i></span>
+          <span data-slot="${p.slug}"></span>
+        </div>
+      </div>`;
+    grid.appendChild(el);
+    paintSlot(p.slug);
+  });
+}
+
+function paintSlot(slug){
+  const slot = grid.querySelector('[data-slot="'+slug+'"]');
+  if(!slot) return;
+  const q = cart[slug] || 0;
+  if(q === 0){
+    slot.innerHTML = '<button class="add" aria-label="أضف للسلة">+</button>';
+    slot.querySelector('.add').addEventListener('click', () => change(slug, 1));
+  } else {
+    slot.innerHTML = `<div class="stepper"><button data-d="-1" aria-label="قلل">−</button><b>${q}</b><button data-d="1" aria-label="زود">+</button></div>`;
+    slot.querySelectorAll('button').forEach(b => b.addEventListener('click', () => change(slug, +b.dataset.d)));
+  }
+}
+
+function change(slug, d){
+  const q = (cart[slug] || 0) + d;
+  if(q <= 0) delete cart[slug]; else cart[slug] = q;
+  LS.set('zawq_cart', cart);
+  paintSlot(slug);
+  paintCart();
+}
+
+function cartList(){
+  return Object.keys(cart).map(slug => {
+    const p = PRODUCTS.find(x => x.slug === slug);
+    return p ? {...p, qty: cart[slug]} : null;
+  }).filter(Boolean);
+}
+const total = () => cartList().reduce((s, p) => s + p.price * p.qty, 0);
+const count = () => cartList().reduce((s, p) => s + p.qty, 0);
+
+function paintCart(){
+  const n = count(), t = total();
+  document.getElementById('cbCount').textContent = n;
+  document.getElementById('cbTotal').textContent = money(t);
+  document.getElementById('cartTotal').textContent = money(t);
+  document.getElementById('formTotal').textContent = money(t);
+  document.getElementById('hdrCount').textContent = n;
+  document.getElementById('hdrCount').classList.toggle('on', n > 0);
+  document.getElementById('cartbar').classList.toggle('on', n > 0);
+
+  const box = document.getElementById('cartItems');
+  if(n === 0){
+    box.innerHTML = `<div class="cart-empty">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16l-1.4 11.2A2 2 0 0 1 16.6 20H7.4a2 2 0 0 1-2-1.8L4 7Z"/><path d="M9 7V5.6a3 3 0 0 1 6 0V7"/></svg>
+      السلة فاضية لسه</div>`;
+  } else {
+    box.innerHTML = '';
+    cartList().forEach(p => {
+      const row = document.createElement('div');
+      row.className = 'ci';
+      row.innerHTML = `
+        <img src="img/${p.slug}.jpg" alt="">
+        <div class="n"><b>${p.name}</b><span>${money(p.price)} ج.م</span></div>
+        <div class="stepper"><button data-d="-1" aria-label="قلل">−</button><b>${p.qty}</b><button data-d="1" aria-label="زود">+</button></div>`;
+      row.querySelectorAll('button').forEach(b => b.addEventListener('click', () => change(p.slug, +b.dataset.d)));
+      box.appendChild(row);
+    });
+  }
+  document.getElementById('toForm').disabled = n === 0;
+}
+
+/* ---------- sheets ---------- */
+function open(id){
+  const s = document.getElementById(id);
+  s.classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function close(id){
+  document.getElementById(id).classList.remove('on');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('[data-close]').forEach(el =>
+  el.addEventListener('click', () => close(el.dataset.close)));
+document.getElementById('openCart').addEventListener('click', () => { paintCart(); open('cartSheet'); });
+document.getElementById('hdrCart').addEventListener('click', () => { paintCart(); open('cartSheet'); });
+document.getElementById('toForm').addEventListener('click', () => {
+  close('cartSheet');
+  setTimeout(() => open('formSheet'), 180);
+});
+
+/* ---------- search ---------- */
+document.getElementById('q').addEventListener('input', e => {
+  term = e.target.value.trim().toLowerCase();
+  render();
+});
+
+/* ---------- order ---------- */
+const form = document.getElementById('orderForm');
+function setBad(id, bad){ document.getElementById(id).classList.toggle('bad', bad); }
+['iName','iPhone','iAddr'].forEach(id =>
+  document.getElementById(id).addEventListener('input', () => setBad('f' + id.slice(1), false)));
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('iName').value.trim();
+  const phone = document.getElementById('iPhone').value.replace(/\s|-/g, '');
+  const addr = document.getElementById('iAddr').value.trim();
+  const notes = document.getElementById('iNotes').value.trim();
+
+  const badName = name.length < 3;
+  const badPhone = !/^01\d{9}$/.test(phone);
+  const badAddr = addr.length < 8;
+  setBad('fName', badName); setBad('fPhone', badPhone); setBad('fAddr', badAddr);
+  if(badName || badPhone || badAddr){
+    const first = document.querySelector('.field.bad input, .field.bad textarea');
+    if(first) first.focus();
+    return;
+  }
+
+  const seq = (LS.get('zawq_seq', 1041) || 1041) + 1;
+  LS.set('zawq_seq', seq);
+  const order = {
+    number: seq, name, phone, address: addr, notes,
+    items: cartList().map(p => ({name: p.name, qty: p.qty, price: p.price})),
+    total: total(), at: new Date().toISOString()
+  };
+  const orders = LS.get('zawq_orders', []) || [];
+  orders.push(order);
+  LS.set('zawq_orders', orders);
+
+  document.getElementById('onum').textContent = '#' + order.number;
+  document.getElementById('otime').textContent = new Date().toLocaleString('ar-EG', {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'});
+  document.getElementById('orecap').innerHTML =
+    order.items.map(i => `<div><span>${i.name} × ${i.qty}</span><b>${money(i.price * i.qty)} ج.م</b></div>`).join('') +
+    `<div><span>الإجمالي</span><b>${money(order.total)} ج.م</b></div>`;
+
+  cart = {};
+  LS.set('zawq_cart', cart);
+  paintCart();
+  render();
+  close('formSheet');
+  form.reset();
+  document.getElementById('done').classList.add('on');
+});
+
+document.getElementById('backMenu').addEventListener('click', () => {
+  document.getElementById('done').classList.remove('on');
+  document.body.style.overflow = '';
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+render();
+paintCart();
+</script>
+</body>
+</html>
